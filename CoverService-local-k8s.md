@@ -79,3 +79,7 @@ kubectl port-forward service/cover-service-upload-service 8082:80
 ```
 
 http://localhost:8082
+
+# Faktor exporter
+
+@TODO
