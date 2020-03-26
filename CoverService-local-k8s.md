@@ -63,7 +63,7 @@ kubectl port-forward service/cover-service-db-mariadb 3306
 Husk at updater secret filen under stg med db creds
 
 ```
-helm upgrade --install cover-service-imports infrastructure/cover-service-importers/ --namespace cover-service --set app.db.server=cover-service-db-mysql  --set app.db.database=db --set env=stg
+helm upgrade --install cover-service-imports infrastructure/cover-service-importers/ --namespace cover-service --set app.db.server=cover-service-db-mariadb --set app.db.database=db --set env=stg
 ```
 
 Go into the imports container: kubectl exec -it cover-service-imports-importers sh
@@ -73,7 +73,7 @@ Edit doctrine config: config/packages/prod/doctrine.yaml og sæt MYSQL_ATTR_SSL_
 Husk at updater secret filen under stg med db creds
 
 ```
-helm upgrade --install cover-service-upload infrastructure/cover-service-upload/ --namespace cover-service --set app.db.server=cover-service-db-mysql  --set app.db.database=db --set ingress.enabled=false --set env=stg
+helm upgrade --install cover-service-upload infrastructure/cover-service-upload/ --namespace cover-service --set app.db.server=cover-service-db-mariadb --set app.db.database=db --set ingress.enabled=false --set env=stg
 ```
 
 ```
