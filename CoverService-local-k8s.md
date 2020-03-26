@@ -47,6 +47,7 @@ kubectl port-forward service/cover-service-service 8081:80
 You should be able to access the frontend at: http://localhost:8081 
 
 # Imports
+Handle vendor/cover imports into CoverService
 
 ## Database
 ```
@@ -54,7 +55,7 @@ helm install cover-service-db bitnami/mariadb --namespace cover-service --set ro
 ```
 
 ```
-kubectl port-forward service/cover-service-db-mysql 3306
+kubectl port-forward service/cover-service-db-mariadb 3306
 ```
 
 ## App
