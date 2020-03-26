@@ -2,7 +2,7 @@ This is a raw guide to get the complete stack running inside docker-desktop kube
 
 This page assumes that you have helm and docker-desktop with kubernetes enabled and running.
 
-## HELM
+## Helm setup
 ```
 helm repo add stable https://kubernetes-charts.storage.googleapis.com/
 helm repo add jetstack https://charts.jetstack.io
@@ -10,45 +10,72 @@ helm repo add bitnami https://charts.bitnami.com/bitnami
 helm repo update
 ```
 
-CERT:
+## Cert-manager installation
+```
 kubectl apply --validate=false -f https://raw.githubusercontent.com/jetstack/cert-manager/release-0.11/deploy/manifests/00-crds.yaml
 kubectl create namespace cert-manager
 helm install cert-manager --namespace cert-manager --version v0.13.1 jetstack/cert-manager
+```
 
-ES:
+## ElasticSearch operator
+```
 kubectl apply -f https://download.elastic.co/downloads/eck/1.0.0-beta1/all-in-one.yaml
+```
 
-Shared config:
+## Shared config:
+We have some services and configuration that are shared between services and this helm chart will install that into the cluster.
+
+```
 kubectl create namespace cover-service
+```
+
+```
 helm upgrade --install shared-config infrastructure/shared-config --namespace cover-service --set es.storage.class="hostpath" --set redis.storage.class="hostpath"
+```
 
-Frontend:
+# CoverService frontend
+```
 helm upgrade --install cover-service infrastructure/cover-service --namespace cover-service --set hpa.enabled=false --set ingress.enableTLS=false --set ingress.enabled=false
+```
 
-Access frontend
+**Access frontend**
+The frontend is installed without ingress, so you need to create a port forward to access it.
+```
 kubectl port-forward service/cover-service-service 8081:80
-http://localhost:8081 
+```
 
-Imports:
+You should be able to access the frontend at: http://localhost:8081 
 
-Database:
+# Imports
+
+**Database**
+```
 helm install cover-service-mdb bitnami/mariadb --namespace cover-service --set root.password=password --set db.user=db --set db.password=password --set db.name=db --set slave.replicas=0 --set metrics.enabled=false --set master.securityContext.enabled=false --set image.tag=10.3
+```
 
+```
 kubectl port-forward service/cover-service-db-mysql 3306
+```
 
-App:
+**App**
 Husk at updater secret filen under stg med db creds
 
+```
 helm upgrade --install cover-service-imports infrastructure/cover-service-importers/ --namespace cover-service --set app.db.server=cover-service-db-mysql  --set app.db.database=db --set env=stg
+```
 
 Go into the imports container: kubectl exec -it cover-service-imports-importers sh
 Edit doctrine config: config/packages/prod/doctrine.yaml og sæt MYSQL_ATTR_SSL_VERIFY_SERVER_CERT til false
 
-Upload service:
+# Upload service
 Husk at updater secret filen under stg med db creds
 
+```
 helm upgrade --install cover-service-upload infrastructure/cover-service-upload/ --namespace cover-service --set app.db.server=cover-service-db-mysql  --set app.db.database=db --set ingress.enabled=false --set env=stg
+```
 
- kubectl port-forward service/cover-service-upload-service 8082:80
+```
+kubectl port-forward service/cover-service-upload-service 8082:80
+```
 
-http://localhost:8082 
+http://localhost:8082
