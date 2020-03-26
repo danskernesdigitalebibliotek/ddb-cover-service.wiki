@@ -3,10 +3,12 @@ This is a raw guide to get the complete stack running inside docker-desktop kube
 This page assumes that you have helm and docker-desktop with kubernetes enabled and running.
 
 ## HELM
+```
 helm repo add stable https://kubernetes-charts.storage.googleapis.com/
 helm repo add jetstack https://charts.jetstack.io
 helm repo add bitnami https://charts.bitnami.com/bitnami
 helm repo update
+```
 
 CERT:
 kubectl apply --validate=false -f https://raw.githubusercontent.com/jetstack/cert-manager/release-0.11/deploy/manifests/00-crds.yaml
