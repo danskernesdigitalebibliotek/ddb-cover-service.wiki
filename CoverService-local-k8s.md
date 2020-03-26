@@ -66,8 +66,11 @@ Husk at updater secret filen under stg med db creds
 helm upgrade --install cover-service-imports infrastructure/cover-service-importers/ --namespace cover-service --set app.db.server=cover-service-db-mariadb --set app.db.database=db --set env=stg
 ```
 
-Go into the imports container: kubectl exec -it cover-service-imports-importers sh
-Edit doctrine config: config/packages/prod/doctrine.yaml og sæt MYSQL_ATTR_SSL_VERIFY_SERVER_CERT til false
+The application is configured to default validate TLS certificates in production mode. So you need to disable this verification to connect to the database in this setup.
+
+Run a shell inside the pod: `kubectl exec -it cover-service-imports-importers sh`
+
+Edit doctrine configuration `config/packages/prod/doctrine.yaml` file and change `MYSQL_ATTR_SSL_VERIFY_SERVER_CERT` to equal `false`
 
 # Upload service
 Husk at updater secret filen under stg med db creds
@@ -75,6 +78,8 @@ Husk at updater secret filen under stg med db creds
 ```
 helm upgrade --install cover-service-upload infrastructure/cover-service-upload/ --namespace cover-service --set app.db.server=cover-service-db-mariadb --set app.db.database=db --set ingress.enabled=false --set env=stg
 ```
+
+@TODO: change the `MYSQL_ATTR_SSL_VERIFY_SERVER_CERT` to `false`.
 
 ```
 kubectl port-forward service/cover-service-upload-service 8082:80
