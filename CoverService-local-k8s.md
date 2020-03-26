@@ -38,7 +38,7 @@ helm upgrade --install shared-config infrastructure/shared-config --namespace co
 helm upgrade --install cover-service infrastructure/cover-service --namespace cover-service --set hpa.enabled=false --set ingress.enableTLS=false --set ingress.enabled=false
 ```
 
-**Access frontend**
+## Access frontend
 The frontend is installed without ingress, so you need to create a port forward to access it.
 ```
 kubectl port-forward service/cover-service-service 8081:80
@@ -48,7 +48,7 @@ You should be able to access the frontend at: http://localhost:8081
 
 # Imports
 
-**Database**
+## Database
 ```
 helm install cover-service-mdb bitnami/mariadb --namespace cover-service --set root.password=password --set db.user=db --set db.password=password --set db.name=db --set slave.replicas=0 --set metrics.enabled=false --set master.securityContext.enabled=false --set image.tag=10.3
 ```
@@ -57,7 +57,8 @@ helm install cover-service-mdb bitnami/mariadb --namespace cover-service --set r
 kubectl port-forward service/cover-service-db-mysql 3306
 ```
 
-**App**
+## App
+
 Husk at updater secret filen under stg med db creds
 
 ```
