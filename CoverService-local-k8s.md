@@ -51,11 +51,11 @@ Handle vendor/cover imports into CoverService
 
 ## Database
 ```
-helm install cover-service-db bitnami/mariadb --namespace cover-service --set rootUser.password=password --set db.user=db --set db.password=password --set db.name=db --set slave.replicas=0 --set metrics.enabled=false --set master.securityContext.enabled=false --set image.tag=10.3
+helm install cover-service-db bitnami/mysql --namespace cover-service --set root.password=password --set db.user=db --set db.password=password --set db.name=db --set slave.replicas=0 --set metrics.enabled=false --set master.securityContext.enabled=false --set image.tag=5.7
 ```
 
 ```
-kubectl port-forward service/cover-service-db-mariadb 3306
+kubectl port-forward service/cover-service-db-mysql 3306
 ```
 
 ## App
