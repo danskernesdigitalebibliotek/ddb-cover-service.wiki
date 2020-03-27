@@ -76,7 +76,7 @@ Edit doctrine configuration `config/packages/prod/doctrine.yaml` file and change
 Husk at updater secret filen under stg med db creds
 
 ```
-helm upgrade --install cover-service-upload infrastructure/cover-service-upload/ --namespace cover-service --set app.db.server=cover-service-db-mysql --set app.db.database=db --set ingress.enabled=false --set env=stg
+helm upgrade --install cover-service-upload infrastructure/cover-service-upload/ --namespace cover-service --set app.db.server=cover-service-db-mysql --set app.db.database=upload --set ingress.enabled=false --set env=stg
 ```
 
 @TODO: change the `MYSQL_ATTR_SSL_VERIFY_SERVER_CERT` to `false`.
