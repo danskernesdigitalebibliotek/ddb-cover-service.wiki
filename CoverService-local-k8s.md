@@ -63,7 +63,7 @@ kubectl port-forward service/cover-service-db-mysql 3306
 Husk at updater secret filen under stg med db creds
 
 ```
-helm upgrade --install cover-service-imports infrastructure/cover-service-importers/ --namespace cover-service --set app.db.server=cover-service-db-mariadb --set app.db.database=db --set env=stg
+helm upgrade --install cover-service-imports infrastructure/cover-service-importers/ --namespace cover-service --set app.db.server=cover-service-db-mysql --set app.db.database=db --set env=stg
 ```
 
 The application is configured to default validate TLS certificates in production mode. So you need to disable this verification to connect to the database in this setup.
@@ -76,7 +76,7 @@ Edit doctrine configuration `config/packages/prod/doctrine.yaml` file and change
 Husk at updater secret filen under stg med db creds
 
 ```
-helm upgrade --install cover-service-upload infrastructure/cover-service-upload/ --namespace cover-service --set app.db.server=cover-service-db-mariadb --set app.db.database=db --set ingress.enabled=false --set env=stg
+helm upgrade --install cover-service-upload infrastructure/cover-service-upload/ --namespace cover-service --set app.db.server=cover-service-db-mysql --set app.db.database=db --set ingress.enabled=false --set env=stg
 ```
 
 @TODO: change the `MYSQL_ATTR_SSL_VERIFY_SERVER_CERT` to `false`.
