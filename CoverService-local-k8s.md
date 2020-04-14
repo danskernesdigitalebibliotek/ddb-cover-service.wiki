@@ -90,3 +90,6 @@ http://localhost:8082
 # Faktor exporter
 
 @TODO
+```
+helm upgrade --install cover-service-faktor infrastructure/cover-service-faktor/ --set ingress.enabled=false --set env=stg
+```
