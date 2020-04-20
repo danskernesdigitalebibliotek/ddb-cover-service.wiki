@@ -1,5 +1,6 @@
 # Install with homebrew
 ```
+brew cask install homebrew/cask-versions/adoptopenjdk8
 brew install swagger-codegen
 ```
 
