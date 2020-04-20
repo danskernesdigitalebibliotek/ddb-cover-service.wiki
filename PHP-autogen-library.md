@@ -3,7 +3,7 @@
 bin/console api:openapi:export --spec-version=2 -y -o public/openapi/openapi.yaml
 ```
 
-# Install with homebrew
+# Install swagger-codegen with homebrew
 ```
 brew cask install homebrew/cask-versions/adoptopenjdk8
 brew install swagger-codegen
