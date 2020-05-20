@@ -4,8 +4,8 @@
 1. DataWell
 1. Publizon
 1. TheMovieDatabase
-1. RbDigital (books)
-1. RbDigital (Magazin)
+1. RbDigital (Books)
+1. RbDigital (Magazines)
 1. MusicBrainz
 1. Chandos
 1. Boardgamegeek
