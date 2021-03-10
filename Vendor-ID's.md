@@ -11,6 +11,6 @@
 1. Boardgamegeek
 1. UploadService
 1. EBP
-1. EReolenGlobal
+1. OverDriveBooks (renamed from "EReolenGlobal")
 1. UserUpload
 1. OverDriveMagazines
