@@ -14,3 +14,4 @@
 1. OverDriveBooks (renamed from "EReolenGlobal")
 1. UserUpload
 1. OverDriveMagazines
+1. HerningBib
