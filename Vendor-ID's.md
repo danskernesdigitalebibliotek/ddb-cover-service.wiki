@@ -16,3 +16,4 @@
 1. OverDriveMagazines
 1. HerningBib
 1. Aarhus Kommune / MBU
+1. PressReader
