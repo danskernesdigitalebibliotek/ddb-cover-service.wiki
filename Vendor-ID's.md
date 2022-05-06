@@ -1,19 +1,19 @@
-1. BogPortalen
+1. BogPortalen (01:00)
 1. EbookCentral
 1. Saxo
 1. DataWell
-1. Publizon
-1. TheMovieDatabase
-1. RbDigital (Books)
-1. RbDigital (Magazines)
+1. Publizon (06:00)
+1. TheMovieDatabase (02:00)
+1. RbDigital Books
+1. RbDigital Magazines
 1. MusicBrainz
 1. Chandos
 1. Boardgamegeek
-1. UploadService
+1. UploadService Bulk (Every 5 min)
 1. EBP
-1. OverDriveBooks (renamed from "EReolenGlobal")
+1. OverDriveBooks (03:00)
 1. UserUpload
 1. OverDriveMagazines
-1. HerningBib
-1. Aarhus Kommune / MBU
+1. HerningBib (01:30)
+1. Aarhus Kommune / MBU (01:30)
 1. PressReader
