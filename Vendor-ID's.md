@@ -4,8 +4,8 @@
 1. DataWell
 1. Publizon (06:00)
 1. TheMovieDatabase (02:00)
-1. RbDigital Books
-1. RbDigital Magazines
+1. RbDigital Books (deprecated)
+1. RbDigital Magazines (deprecated)
 1. MusicBrainz
 1. Chandos
 1. Boardgamegeek
