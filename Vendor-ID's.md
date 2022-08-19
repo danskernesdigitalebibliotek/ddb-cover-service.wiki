@@ -16,5 +16,5 @@
 1. OverDriveMagazines (04:30)
 1. HerningBib (01:30)
 1. Aarhus Kommune / MBU (01:30)
-1. OpenLibrary (No imports. Nohits use only)
 1. PressReader (00:30)
+1. OpenLibrary (No imports. Nohits use only)
