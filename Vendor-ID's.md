@@ -1,7 +1,7 @@
 1. BogPortalen (01:00)
 1. EbookCentral
 1. Saxo
-1. DataWell (comic+) (04:00)
+1. DataWell (deprecated) (04:00)
 1. Publizon (06:00)
 1. TheMovieDatabase (02:00)
 1. RbDigital Books (deprecated)
@@ -17,5 +17,6 @@
 1. HerningBib (01:30)
 1. Aarhus Kommune / MBU (01:30)
 1. PressReader (00:30)
-1. OpenLibrary (No imports. Nohits use only)
+1. OpenLibrary (No imports. No hits use only)
 1. Blockbuster
+1. Comics+
