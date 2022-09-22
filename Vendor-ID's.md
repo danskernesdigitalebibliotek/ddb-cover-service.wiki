@@ -1,5 +1,5 @@
 1. BogPortalen (01:00)
-1. EbookCentral
+1. EbookCentral (ProQuest)
 1. Saxo
 1. DataWell (deprecated) (04:00)
 1. Publizon (06:00)
